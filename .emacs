@@ -356,7 +356,7 @@
    `((typescript-mode js-mode js-jsx-mode tsx-ts-mode)
      . ,(eglot-alternatives
        `(
-         ("tsserver" "--stdio")
+         ("typescript-language-server" "--stdio")
          )
        )
      )
