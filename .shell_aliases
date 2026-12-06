@@ -232,7 +232,10 @@ function o-ssh-keygen() {
         return -1
     fi
 
-    ssh-keygen -t ed25519 -C $1 -f ~/.ssh/$2
+    # TODO: migrate once github and codeberg supports this
+    # algo="mldsa44-ed25519"
+    algo="ed25519"
+    ssh-keygen -t "$algo" -C $1 -f ~/.ssh/$2
 
     echo "Copy this line to whereever you need access:"
     cat ~/.ssh/$2.pub

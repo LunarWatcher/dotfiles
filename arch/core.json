@@ -107,7 +107,8 @@
         "aspell-en",
         "aspell-nb",
         "noto-fonts",
-        "noto-fonts-cjk"
+        "noto-fonts-cjk",
+        "perl-rename"
     ],
     "pacman_config": {
         "color": true,
