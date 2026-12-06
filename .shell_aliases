@@ -23,29 +23,11 @@ function edit() {
 
 # }}}
 # Builtins {{{
-# ls without colors for dipshit 777 disks
-alias lsn="ls --color=no"
-
 alias open="xdg-open"
-alias igrep="grep -i"
 alias lsg="ls -la | grep -i"
 # }}}
 # Git {{{
-alias gi="git init"
-alias subclone="git submodule update --init --recursive"
-alias gitdeep="git clone --recursive"
 alias gitgraph="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n'' %C(white)%s%C(reset) %C(dim white)- %an%C(reset)' --all"
-alias gitsign="git config commit.gpgsign true"
-alias gsi="git submodule update --init"
-alias gcget="git config --get"
-alias grhu='git reset --hard origin/$(git branch --show-current)'
-alias grh="git reset --hard"
-alias gra="git commit --amend --no-edit"
-alias gai="git add -i"
-alias ga="git add -A"
-alias groot="git rev-parse --show-toplevel"
-alias gcd='cd $(groot)'
-alias git-log-oneline-author='git log --format="%Cgreen%h%Creset %<(25)%an (%<(50)%ae) %ad%x09%s"'
 
 function ghsclone() {
     if [[ "$1" == "" ]]; then
@@ -106,16 +88,6 @@ function mkv2mp3() {
     ffmpeg -i $1 -map 0:a:0 -b:a 320k $2
 }
 # }}}
-# asciinema extensions {{{
-
-function asciinemaProfile() {
-    if [[ -n "$1" ]]; then
-        ln -sf $HOME/.config/asciinema/install-id-$1 $HOME/.config/asciinema/install-id
-    else
-        echo "Specify which profile to use"
-    fi
-}
-# }}}
 # sshd aliases {{{
 alias sshd-auths="cat /var/log/auth.log | grep sshd"
 
@@ -154,8 +126,6 @@ function notify-me() {
 }
 # }}}
 # CMake/make {{{
-alias cmaker="echo Deprecated: use 'ccmake Release'"
-alias cmaked="echo Deprecated: use 'ccmake'"
 alias fmake='make -j $(nproc)'
 
 function testmake() {
@@ -190,14 +160,6 @@ if [[ $USER == "olivia" ]]; then
         umount /media/NAS
     }
 
-fi
-# }}}
-# WSL bullshit {{{
-if [[ $(grep -i Microsoft /proc/version) ]]; then
-    # No automatic services (TODO: outdated?)
-    function bootstrapenv() {
-        sudo service postgresql start
-    }
 fi
 # }}}
 # Gpg {{{
