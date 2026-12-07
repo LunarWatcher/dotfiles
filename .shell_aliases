@@ -41,17 +41,29 @@ function ghsclone() {
 function git-mirror-config-cb-source() {
     codebergUrl=$(git remote get-url --push origin)
     ghUrl=${codebergUrl/codeberg.org/github.com}
+    localUrl=${codebergUrl/codeberg.org/nova.git}
 
     git remote set-url --add --push origin ${codebergUrl}
     git remote set-url --add --push origin ${ghUrl}
+    git remote set-url --add --push origin ${localUrl}
 }
 
 function git-mirror-config-gh-source() {
     ghUrl=$(git remote get-url --push origin)
     codebergUrl=${ghUrl/github.com/codeberg.org}
+    localUrl=${codebergUrl/github.com/nova.git}
 
     git remote set-url --add --push origin ${ghUrl}
     git remote set-url --add --push origin ${codebergUrl}
+    git remote set-url --add --push origin ${localUrl}
+}
+
+function git-mirror-config-add-local() {
+    if [ -z "$1" ]; then
+        echo "Expected argument: User/repo"
+        return 1
+    fi
+    git remote set-url --add --push origin "git@nova.git:$1"
 }
 
 function git-apply-clipboard() {
