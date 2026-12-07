@@ -65,9 +65,6 @@ debian-core:
 zsh-deps: debian-base-update
 	-git clone https://codeberg.org/LunarWatcher/amethyst ~/.config/amethyst
 
-node: upm
-	sudo upm install nodejs
-
 dev-support: debian-core
 	sudo apt install -y direnv
 
