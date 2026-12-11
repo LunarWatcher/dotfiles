@@ -334,7 +334,7 @@
 
   (add-to-list
    'eglot-server-programs
-   `((c-mode c++-mode c++-ts-mode c-ts-mode) "clangd" "--background-index" )
+   `((c-mode c++-mode c++-ts-mode c-ts-mode) "clangd" "--background-index=true" "--compile-commands-dir=build")
    )
 
   (add-to-list
