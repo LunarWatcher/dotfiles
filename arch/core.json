@@ -111,7 +111,8 @@
     "perl-rename",
     "gst-libav",
     "libvorbis",
-    "ffmpeg"
+    "ffmpeg",
+    "perf"
   ],
   "pacman_config": {
     "color": true,
