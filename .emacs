@@ -334,7 +334,15 @@
 
   (add-to-list
    'eglot-server-programs
-   `((c-mode c++-mode c++-ts-mode c-ts-mode) "clangd" "--background-index=true" "--compile-commands-dir=build")
+   `((c-mode c++-mode c++-ts-mode c-ts-mode)
+     "clangd"
+     "--background-index=true"
+     "--compile-commands-dir=build"
+     "--header-insertion=iwyu"
+     ;; https://github.com/clangd/clangd/issues/1262
+     ;; (did fuckall)
+     ;; "--query-driver=/usr/bin/gcc,/usr/bin/g++"
+     )
    )
 
   (add-to-list
